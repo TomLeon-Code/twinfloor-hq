@@ -1,0 +1,53 @@
+{
+ "counts": {
+  "sites": 1,
+  "aisles": 20,
+  "locations": 2292,
+  "docks": 1,
+  "items": 2515,
+  "stock": 16244,
+  "orders": 32634,
+  "order_lines": 116129,
+  "tasks": 215192
+ },
+ "locations_without_xy": {
+  "count": 0,
+  "of": 2292,
+  "examples": []
+ },
+ "items_without_description": {
+  "count": 2515,
+  "of": 2515,
+  "examples": [
+   "02MRUH-10",
+   "02MRUH-10.5",
+   "02MRUH-11",
+   "02MRUH-11.5",
+   "02MRUH-12"
+  ]
+ },
+ "items_without_dims_or_weight": {
+  "count": 2515,
+  "of": 2515,
+  "examples": [
+   "02MRUH-10",
+   "02MRUH-10.5",
+   "02MRUH-11",
+   "02MRUH-11.5",
+   "02MRUH-12"
+  ]
+ },
+ "stock_without_qty": {
+  "count": 16244,
+  "of": 16244,
+  "examples": [
+   "H-02-11|AB9XBU-11|",
+   "H-02-11|IJBSQT-10|",
+   "H-02-11|KZ5VR3-10|",
+   "H-02-11|KZ5VR3-7|",
+   "H-02-11|WGHG3L-13|"
+  ]
+ },
+ "broken_references": {},
+ "ready_for_pick_routes": true
+}

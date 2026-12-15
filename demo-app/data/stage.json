@@ -1,0 +1,188 @@
+{
+  "note": "Written by hand (Tom's AI). Holds only what the export in results.json / findings.json does not have. The export files are unchanged copies of product/results-export/out/ (branch 42-results-export, commit 5533132); a new export can simply replace them.",
+  "hero": {
+    "title": "Size 10.5 was written as 105",
+    "wrong": "105",
+    "right": "10.5",
+    "wrong_label": "Order file",
+    "right_label": "Pick file",
+    "wrong_where": "Customer_Order.csv, line 4",
+    "right_where": "Picking_Wave.csv, line 15",
+    "same": "Same shoe model (QVFB0Q), same pick wave (43175)",
+    "consequence": "The order file never contains the size 10.5. Left as it is, these orders point at shoes that do not exist. 37,491 of these rows are confirmed by the same item in the pick file.",
+    "source": "example rows from the footwear dataset",
+    "replaces": "Half sizes lost their decimal point"
+  },
+  "bottleneck": {
+    "day_label": "22 March 2023",
+    "pickers": 4,
+    "hot": {
+      "aisle": "P10",
+      "section": 1,
+      "share_of_waiting_pct": 68.9,
+      "pairs": 1465,
+      "pairs_total": 5604,
+      "top_model": "05W6TK",
+      "top_model_pairs": 1302
+    },
+    "hot_source": "whatif/congestion_sections.csv (PR #37): 22 March, 4 pickers, real tours (even split), one picker per section. 2,125 of 3,082 waiting minutes. The export's 75.9% belongs to the re-planned tours (vrp), not to the before/after hours, so it is not used.",
+    "caveat": "Simulated with 4 pickers, 100 pairs per hour and one picker per aisle section. 22 March was a one-day surge of one shoe model. On the other busy day we tested, 2 Oct, the same change saves almost nothing (18.6 → 18.5 h).",
+    "sections": [
+      {
+        "aisle": "P08",
+        "section": 0,
+        "pairs": 336,
+        "share_of_pairs_pct": 6.0,
+        "share_of_waiting_pct": 1.5
+      },
+      {
+        "aisle": "P08",
+        "section": 1,
+        "pairs": 386,
+        "share_of_pairs_pct": 6.9,
+        "share_of_waiting_pct": 1.7
+      },
+      {
+        "aisle": "P09",
+        "section": 0,
+        "pairs": 237,
+        "share_of_pairs_pct": 4.2,
+        "share_of_waiting_pct": 2.1
+      },
+      {
+        "aisle": "P09",
+        "section": 1,
+        "pairs": 621,
+        "share_of_pairs_pct": 11.1,
+        "share_of_waiting_pct": 9.6
+      },
+      {
+        "aisle": "P10",
+        "section": 0,
+        "pairs": 429,
+        "share_of_pairs_pct": 7.7,
+        "share_of_waiting_pct": 2.8
+      },
+      {
+        "aisle": "P10",
+        "section": 1,
+        "pairs": 1465,
+        "share_of_pairs_pct": 26.1,
+        "share_of_waiting_pct": 68.9
+      },
+      {
+        "aisle": "P11",
+        "section": 0,
+        "pairs": 252,
+        "share_of_pairs_pct": 4.5,
+        "share_of_waiting_pct": 0.8
+      },
+      {
+        "aisle": "P11",
+        "section": 1,
+        "pairs": 400,
+        "share_of_pairs_pct": 7.1,
+        "share_of_waiting_pct": 2.6
+      },
+      {
+        "aisle": "P12",
+        "section": 0,
+        "pairs": 258,
+        "share_of_pairs_pct": 4.6,
+        "share_of_waiting_pct": 4.2
+      },
+      {
+        "aisle": "P12",
+        "section": 1,
+        "pairs": 258,
+        "share_of_pairs_pct": 4.6,
+        "share_of_waiting_pct": 4.2
+      },
+      {
+        "aisle": "P13",
+        "section": 0,
+        "pairs": 28,
+        "share_of_pairs_pct": 0.5,
+        "share_of_waiting_pct": 0.1
+      },
+      {
+        "aisle": "P13",
+        "section": 1,
+        "pairs": 146,
+        "share_of_pairs_pct": 2.6,
+        "share_of_waiting_pct": 0.1
+      },
+      {
+        "aisle": "P14",
+        "section": 0,
+        "pairs": 129,
+        "share_of_pairs_pct": 2.3,
+        "share_of_waiting_pct": 0.2
+      },
+      {
+        "aisle": "P14",
+        "section": 1,
+        "pairs": 175,
+        "share_of_pairs_pct": 3.1,
+        "share_of_waiting_pct": 0.4
+      },
+      {
+        "aisle": "P15",
+        "section": 0,
+        "pairs": 205,
+        "share_of_pairs_pct": 3.7,
+        "share_of_waiting_pct": 0.6
+      },
+      {
+        "aisle": "P15",
+        "section": 1,
+        "pairs": 132,
+        "share_of_pairs_pct": 2.4,
+        "share_of_waiting_pct": 0.2
+      },
+      {
+        "aisle": "P16",
+        "section": 1,
+        "pairs": 94,
+        "share_of_pairs_pct": 1.7,
+        "share_of_waiting_pct": 0.0
+      },
+      {
+        "aisle": "P17",
+        "section": 0,
+        "pairs": 35,
+        "share_of_pairs_pct": 0.6,
+        "share_of_waiting_pct": 0.0
+      },
+      {
+        "aisle": "P17",
+        "section": 1,
+        "pairs": 18,
+        "share_of_pairs_pct": 0.3,
+        "share_of_waiting_pct": 0.0
+      }
+    ]
+  },
+  "corrections": {
+    "why": "Coordinate check against the CAD drawing, docs/integration-plan.md, D6.",
+    "findings": {
+      "Unit of the X/Y coordinates is not stated": {
+        "title": "Bin coordinates are not true to scale",
+        "what": "The files call the X/Y values metres, which would make the hall 1.4 km long. The CAD drawing shows they are not plain inches either: 1 unit is 3.0 inches along the aisles, but about 1.3 inches across them.",
+        "handled": "Read as inches for now. Still open: correct the scale with the drawing. Until then we show percentages, not metres.",
+        "found_by": "unit question raised by the AI mapping; compared with the CAD drawing by hand",
+        "source": "#35, PR #38, integration plan D6"
+      }
+    },
+    "assumptions": {
+      "Coordinates read as inches": "The bin coordinates are not true to scale (checked against the CAD drawing). So we show percentages, not metres. With the drawing's distances the routing saving is 12.0% instead of 10.1%; the what-if numbers were not recomputed."
+    }
+  },
+  "credit": {
+    "text": "de Assis, R. F. (2024), Order Picking Dataset from a Warehouse of a Footwear Manufacturing Company, Mendeley Data",
+    "source_url": "https://doi.org/10.17632/pf2w725pw3.1",
+    "licence": "CC BY 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+    "changes": "Converted and cleaned by Twinfloor."
+  }
+}

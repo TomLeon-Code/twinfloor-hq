@@ -1,0 +1,87 @@
+{
+ "snapshot": "Export of the translator run of 12 Dec 2026 (#46), written by product/results-export/export_demo.py.",
+ "findings": [
+  {
+   "severity": "error",
+   "title": "Half sizes lost their decimal point",
+   "what": "In the order file, size 10.5 is written as 105; the pick file writes 10.5.",
+   "count": "38,846 of 122,370 order rows",
+   "examples": [
+    "105",
+    "95",
+    "85"
+   ],
+   "handled": "Sizes 35 to 125 divided by 10, confirmed by Khamis; item = article + size.",
+   "found_by": "cross-file check (plain code)",
+   "source": "#35, PR #38",
+   "suggestion": "Sizes 35 to 125 divided by 10, confirmed by Khamis; item = article + size."
+  },
+  {
+   "severity": "warning",
+   "title": "One order line split over two pick waves",
+   "what": "The same order line appears twice, once per wave.",
+   "count": "2,873 lines",
+   "examples": [],
+   "handled": "Summed, both wave numbers kept. Checked against the pick file: 2,813 of 2,873 match (97.9%), 60 do not and are listed.",
+   "found_by": "translator merge rule, confirmed by a person",
+   "source": "#35, PR #38",
+   "suggestion": "Summed, both wave numbers kept. Checked against the pick file: 2,813 of 2,873 match (97.9%), 60 do not and are listed."
+  },
+  {
+   "severity": "warning",
+   "title": "Pick codes that are not in the bin list",
+   "what": "Pick lines point at codes the storage location file does not contain.",
+   "count": "23,609 pick lines at 22 codes",
+   "examples": [
+    "RC-01",
+    "RC-04",
+    "RC-05",
+    "C-102",
+    "C-026"
+   ],
+   "handled": "23,459 of them are floor spots at aisle crossings (dock RC-01: 22,979); 150 at 18 bins missing from the list. Loaded with the code kept, no position made up.",
+   "found_by": "cross-file check missing_references",
+   "source": "#35, #46",
+   "suggestion": "23,459 of them are floor spots at aisle crossings (dock RC-01: 22,979); 150 at 18 bins missing from the list. Loaded with the code kept, no position made up."
+  },
+  {
+   "severity": "warning",
+   "title": "Unit of the X/Y coordinates is not stated",
+   "what": "Values like 352 cannot be metres; rack rows 32 and 58 apart fit inches.",
+   "count": "2,292 bins",
+   "examples": [
+    "352"
+   ],
+   "handled": "Read as inches (x 0.0254), decided by a person; still to confirm with the customer.",
+   "found_by": "AI mapping proposal + plain-code check",
+   "source": "#35, #46, PR #30",
+   "suggestion": "Read as inches (x 0.0254), decided by a person; still to confirm with the customer."
+  },
+  {
+   "severity": "info",
+   "title": "No aisle or dock file",
+   "what": "Routes need aisles and a start point; no customer file has them.",
+   "count": "17 pick aisles, 3 cross aisles",
+   "examples": [
+    "X-LC",
+    "X-CC",
+    "X-RC"
+   ],
+   "handled": "Worked out from the bin positions (within 5 cm of the dataset's navigation points); dock = most-picked floor spot RC-01. Marked as derived, not confirmed.",
+   "found_by": "translator layout rules (twinfloor_middleware/layout.py)",
+   "source": "#46",
+   "suggestion": "Worked out from the bin positions (within 5 cm of the dataset's navigation points); dock = most-picked floor spot RC-01. Marked as derived, not confirmed."
+  },
+  {
+   "severity": "info",
+   "title": "Rows that could not be loaded",
+   "what": "Order rows with quantity 0, or with an article but no size.",
+   "count": "10 with quantity 0, 16 without a size",
+   "examples": [],
+   "handled": "Left out and listed with their row numbers; nothing guessed.",
+   "found_by": "API validation + translator",
+   "source": "#35",
+   "suggestion": "Left out and listed with their row numbers; nothing guessed."
+  }
+ ]
+}

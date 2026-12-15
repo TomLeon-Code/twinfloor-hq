@@ -1,0 +1,287 @@
+{
+ "file": "footwear_de/Customer_Order.csv",
+ "sheet": null,
+ "rows": 122370,
+ "columns": [
+  "Auftragsnr.",
+  "Pos.",
+  "Artikel",
+  "Größe (US)",
+  "Menge",
+  "Erfasst am",
+  "Welle"
+ ],
+ "schema_source": "http://127.0.0.1:8300/v1/schema",
+ "call": {
+  "model_requested": "claude-fable-5-2",
+  "model_served": "claude-fable-5-2",
+  "fallback_ran": false,
+  "effort": "high",
+  "created_at": "2026-12-12T15:14:45+00:00",
+  "input_tokens": 924,
+  "cache_write_tokens": 4484,
+  "cache_read_tokens": 0,
+  "output_tokens": 1740,
+  "cost_usd_estimate": 0.1218
+ },
+ "mapping": {
+  "summary": "Customer order lines for a footwear assortment (article plus US size), with entry timestamp and pick wave number, from 2023.",
+  "row_meaning": "One order line: one article in one size, with a quantity, on a customer order.",
+  "columns": [
+   {
+    "column": "Auftragsnr.",
+    "targets": [
+     {
+      "entity": "orders",
+      "field": "id"
+     },
+     {
+      "entity": "order_lines",
+      "field": "order_id"
+     }
+    ],
+    "converter": "code",
+    "unit": null,
+    "decimal": null,
+    "date_order": null,
+    "oz": null,
+    "confidence": 0.95,
+    "reason": "Order number that repeats across lines (32,634 orders over 122,370 rows), so it identifies the order and links each line to it."
+   },
+   {
+    "column": "Pos.",
+    "targets": [
+     {
+      "entity": "order_lines",
+      "field": "line_no"
+     }
+    ],
+    "converter": "number",
+    "unit": null,
+    "decimal": null,
+    "date_order": null,
+    "oz": null,
+    "confidence": 0.95,
+    "reason": "Position number within the order, counting 1, 2, 3 and so on."
+   },
+   {
+    "column": "Artikel",
+    "targets": [
+     {
+      "entity": "order_lines",
+      "field": "item_id"
+     }
+    ],
+    "converter": "code",
+    "unit": null,
+    "decimal": null,
+    "date_order": null,
+    "oz": null,
+    "confidence": 0.7,
+    "reason": "Article code of the ordered item; there are only 208 distinct codes and a separate size column, so the code alone may not identify the stocked SKU (article plus size)."
+   },
+   {
+    "column": "Größe (US)",
+    "targets": [],
+    "converter": "none",
+    "unit": null,
+    "decimal": null,
+    "date_order": null,
+    "oz": null,
+    "confidence": 0.8,
+    "reason": "US shoe size of the ordered article, which has no field in the schema; values like 105, 95 and 85 look like half sizes (10.5, 9.5, 8.5) with the decimal separator lost."
+   },
+   {
+    "column": "Menge",
+    "targets": [
+     {
+      "entity": "order_lines",
+      "field": "qty"
+     }
+    ],
+    "converter": "number",
+    "unit": null,
+    "decimal": null,
+    "date_order": null,
+    "oz": null,
+    "confidence": 0.95,
+    "reason": "Ordered quantity per line, small whole numbers such as 1, 2, 12 and 24."
+   },
+   {
+    "column": "Erfasst am",
+    "targets": [
+     {
+      "entity": "orders",
+      "field": "created_at"
+     }
+    ],
+    "converter": "date",
+    "unit": null,
+    "decimal": null,
+    "date_order": "dmy",
+    "oz": null,
+    "confidence": 0.9,
+    "reason": "Date and time the order was entered; day comes first (e.g. 22/08/2023 12:00)."
+   },
+   {
+    "column": "Welle",
+    "targets": [],
+    "converter": "none",
+    "unit": null,
+    "decimal": null,
+    "date_order": null,
+    "oz": null,
+    "confidence": 0.85,
+    "reason": "Pick wave number the line was released in (9,784 waves); the schema has no field for wave grouping."
+   }
+  ],
+  "bin_code_pattern": null,
+  "missing": [
+   "orders.direction (the file name suggests outbound customer orders, but the file does not state it)",
+   "orders.due_at, released_at, shipped_at, priority and carrier",
+   "order_lines.uom (unit of the quantity, e.g. pairs or cartons)",
+   "Item master data: description, barcodes, dimensions and weight for the articles"
+  ],
+  "questions": [
+   "Is the stocked SKU the article code alone, or article plus size? If it is article plus size, how should the two be combined to match the item numbers in your item master and stock files?",
+   "Are size values such as 105, 95 and 85 half sizes (10.5, 9.5, 8.5) that lost their decimal separator in the export?",
+   "Are all orders in this file outbound customer orders?",
+   "What unit is 'Menge' counted in (pairs, cartons)?",
+   "Does 'Welle' mean the pick wave the line was released in, and is there a release timestamp per wave available?",
+   "Does 'Erfasst am' record when the order was entered, or when the individual line was entered? Can it differ between lines of the same order?"
+  ]
+ },
+ "checks": {
+  "columns": [
+   {
+    "column": "Auftragsnr.",
+    "targets": [
+     "orders.id",
+     "order_lines.order_id"
+    ],
+    "converter": "code",
+    "ai_confidence": 0.95,
+    "confidence": 0.95,
+    "needs_human": false,
+    "trial": {
+     "tried": 20395,
+     "ok": 20395,
+     "empty": 0,
+     "failed": 0,
+     "ambiguous": 0,
+     "failed_examples": [],
+     "sampled": true,
+     "error": null
+    },
+    "problems": []
+   },
+   {
+    "column": "Pos.",
+    "targets": [
+     "order_lines.line_no"
+    ],
+    "converter": "number",
+    "ai_confidence": 0.95,
+    "confidence": 0.95,
+    "needs_human": false,
+    "trial": {
+     "tried": 20395,
+     "ok": 20395,
+     "empty": 0,
+     "failed": 0,
+     "ambiguous": 0,
+     "failed_examples": [],
+     "sampled": true,
+     "error": null
+    },
+    "problems": []
+   },
+   {
+    "column": "Artikel",
+    "targets": [
+     "order_lines.item_id"
+    ],
+    "converter": "code",
+    "ai_confidence": 0.7,
+    "confidence": 0.7,
+    "needs_human": true,
+    "trial": {
+     "tried": 20395,
+     "ok": 20395,
+     "empty": 0,
+     "failed": 0,
+     "ambiguous": 0,
+     "failed_examples": [],
+     "sampled": true,
+     "error": null
+    },
+    "problems": []
+   },
+   {
+    "column": "Größe (US)",
+    "targets": [],
+    "converter": "none",
+    "ai_confidence": 0.8,
+    "confidence": 0.8,
+    "needs_human": false,
+    "trial": null,
+    "problems": []
+   },
+   {
+    "column": "Menge",
+    "targets": [
+     "order_lines.qty"
+    ],
+    "converter": "number",
+    "ai_confidence": 0.95,
+    "confidence": 0.95,
+    "needs_human": false,
+    "trial": {
+     "tried": 20395,
+     "ok": 20395,
+     "empty": 0,
+     "failed": 0,
+     "ambiguous": 0,
+     "failed_examples": [],
+     "sampled": true,
+     "error": null
+    },
+    "problems": []
+   },
+   {
+    "column": "Erfasst am",
+    "targets": [
+     "orders.created_at"
+    ],
+    "converter": "date",
+    "ai_confidence": 0.9,
+    "confidence": 0.9,
+    "needs_human": false,
+    "trial": {
+     "tried": 20395,
+     "ok": 20395,
+     "empty": 0,
+     "failed": 0,
+     "ambiguous": 0,
+     "failed_examples": [],
+     "sampled": true,
+     "error": null
+    },
+    "problems": []
+   },
+   {
+    "column": "Welle",
+    "targets": [],
+    "converter": "none",
+    "ai_confidence": 0.85,
+    "confidence": 0.85,
+    "needs_human": false,
+    "trial": null,
+    "problems": []
+   }
+  ],
+  "problems": [],
+  "bin_code_pattern": null,
+  "required_unmapped": []
+ }
+}

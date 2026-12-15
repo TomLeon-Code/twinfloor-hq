@@ -1,0 +1,145 @@
+{
+ "file": "footwear_de/Product.csv",
+ "sheet": null,
+ "rows": 208,
+ "columns": [
+  "Artikel",
+  "ABC-Klasse",
+  "Sparte"
+ ],
+ "schema_source": "http://127.0.0.1:8300/v1/schema",
+ "call": {
+  "model_requested": "claude-fable-5-2",
+  "model_served": "claude-fable-5-2",
+  "fallback_ran": false,
+  "effort": "high",
+  "created_at": "2026-12-12T15:15:43+00:00",
+  "input_tokens": 377,
+  "cache_write_tokens": 0,
+  "cache_read_tokens": 4484,
+  "output_tokens": 989,
+  "cost_usd_estimate": 0.0435
+ },
+ "mapping": {
+  "summary": "Article master list (208 articles) with an ABC class and a division code per article, but no description text.",
+  "row_meaning": "One article (product) from the item master.",
+  "columns": [
+   {
+    "column": "Artikel",
+    "targets": [
+     {
+      "entity": "items",
+      "field": "id"
+     }
+    ],
+    "converter": "code",
+    "unit": null,
+    "decimal": null,
+    "date_order": null,
+    "oz": null,
+    "confidence": 0.86,
+    "reason": "Every row has a different 6-character alphanumeric value (e.g. O9YFO8, 05W6TK), so this is the article number, not a description text."
+   },
+   {
+    "column": "ABC-Klasse",
+    "targets": [],
+    "converter": "none",
+    "unit": null,
+    "decimal": null,
+    "date_order": null,
+    "oz": null,
+    "confidence": 0.8,
+    "reason": "ABC classification (A/B/C) of the article; the target schema has no field for an ABC class, so it is not imported."
+   },
+   {
+    "column": "Sparte",
+    "targets": [
+     {
+      "entity": "items",
+      "field": "group"
+     }
+    ],
+    "converter": "code",
+    "unit": null,
+    "decimal": null,
+    "date_order": null,
+    "oz": null,
+    "confidence": 0.55,
+    "reason": "Division code ('PF' padded with spaces) that is the same for all 208 articles; it could serve as the item group, but with a single value it may not be the grouping you want."
+   }
+  ],
+  "bin_code_pattern": null,
+  "missing": [
+   "items.description (required): the file has no article description/name column",
+   "items.barcodes (EAN/GTIN)",
+   "items dimensions (length, width, height) and weight"
+  ],
+  "questions": [
+   "Is there another file or column with the article description (Artikelbezeichnung)? Without it the items cannot be loaded.",
+   "What does Sparte 'PF' stand for, and should it be used as the item group, or is there a more detailed product group (Warengruppe) elsewhere?",
+   "What is the ABC-Klasse based on (pick frequency, turnover, value) and for which period? It is not imported at the moment because the schema has no field for it.",
+   "Are article dimensions, weights and barcodes available in another export?"
+  ]
+ },
+ "checks": {
+  "columns": [
+   {
+    "column": "Artikel",
+    "targets": [
+     "items.id"
+    ],
+    "converter": "code",
+    "ai_confidence": 0.86,
+    "confidence": 0.86,
+    "needs_human": false,
+    "trial": {
+     "tried": 208,
+     "ok": 208,
+     "empty": 0,
+     "failed": 0,
+     "ambiguous": 0,
+     "failed_examples": [],
+     "sampled": false,
+     "error": null
+    },
+    "problems": []
+   },
+   {
+    "column": "ABC-Klasse",
+    "targets": [],
+    "converter": "none",
+    "ai_confidence": 0.8,
+    "confidence": 0.8,
+    "needs_human": false,
+    "trial": null,
+    "problems": []
+   },
+   {
+    "column": "Sparte",
+    "targets": [
+     "items.group"
+    ],
+    "converter": "code",
+    "ai_confidence": 0.55,
+    "confidence": 0.55,
+    "needs_human": true,
+    "trial": {
+     "tried": 208,
+     "ok": 208,
+     "empty": 0,
+     "failed": 0,
+     "ambiguous": 0,
+     "failed_examples": [],
+     "sampled": false,
+     "error": null
+    },
+    "problems": []
+   }
+  ],
+  "problems": [],
+  "bin_code_pattern": null,
+  "required_unmapped": [
+   "items.description"
+  ]
+ }
+}

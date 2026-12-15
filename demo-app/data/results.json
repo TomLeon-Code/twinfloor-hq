@@ -1,0 +1,1027 @@
+{
+ "format": "twinfloor-demo-results/1",
+ "generated_at": "2026-12-12T17:00:43+00:00",
+ "snapshot": "Export of the translator chain run of 12 Dec 2026: customer files -> middleware translator (#35) -> ingest API with schema #44 -> route optimizer, multi-picker, slotting reading that API (#46). Written by product/results-export/export_demo.py from the run's own output files.",
+ "data": "Footwear warehouse, de Assis, R. F. (2024), Mendeley Data, CC BY 4.0",
+ "routing": {
+  "kind": "measured",
+  "source": "#32 route optimizer (twinfloor_routes.run), translator chain run of 12 Dec 2026 (#46)",
+  "what": "Every real pick wave routed twice: in the order of the WMS pick list, and in the shortest order found by OR-Tools. Same stops, same aisles.",
+  "waves": 9102,
+  "waves_left_out": {
+   "unknown_location": 58,
+   "only_dock_picks": 547
+  },
+  "walk_km_wms_order": 1054.8,
+  "walk_km_s_shape": 1020.1,
+  "walk_km_optimized": 948.0,
+  "saved_km": 106.9,
+  "saved_pct_vs_wms_order": 10.1,
+  "saved_pct_vs_s_shape": 7.1,
+  "saved_pct_per_wave_median": 6.4,
+  "saved_hours_at_1_m_per_s": 29.7,
+  "note": "Distances are computed on the real pick lists with the aisle model; hours assume walking at 1 m/s."
+ },
+ "multipicker": {
+  "kind": "what-if",
+  "source": "#36 multi-picker (twinfloor_routes.multipicker + simulate), translator chain run of 12 Dec 2026 (#46)",
+  "what": "One busy real day. N pickers start together; the day's real waves are either handed out one per picker (even) or their stops are pooled and cut again into N compact trips (VRP, OR-Tools). Hours come from a 1-second simulation with one picker per aisle section.",
+  "day": "2023-10-02",
+  "walk": [
+   {
+    "pickers": 1,
+    "even_km": 23.25,
+    "vrp_km": 23.25,
+    "saved_pct": 0.0
+   },
+   {
+    "pickers": 2,
+    "even_km": 23.25,
+    "vrp_km": 19.82,
+    "saved_pct": 14.8
+   },
+   {
+    "pickers": 3,
+    "even_km": 23.25,
+    "vrp_km": 18.03,
+    "saved_pct": 22.5
+   },
+   {
+    "pickers": 4,
+    "even_km": 23.25,
+    "vrp_km": 16.75,
+    "saved_pct": 28.0
+   },
+   {
+    "pickers": 5,
+    "even_km": 23.25,
+    "vrp_km": 15.21,
+    "saved_pct": 34.6
+   },
+   {
+    "pickers": 6,
+    "even_km": 23.25,
+    "vrp_km": 14.77,
+    "saved_pct": 36.5
+   },
+   {
+    "pickers": 7,
+    "even_km": 23.25,
+    "vrp_km": 14.75,
+    "saved_pct": 36.6
+   },
+   {
+    "pickers": 8,
+    "even_km": 23.25,
+    "vrp_km": 14.36,
+    "saved_pct": 38.2
+   }
+  ],
+  "hours": [
+   {
+    "pickers": 1,
+    "hours": 56.4,
+    "waiting_pct": 0,
+    "picking_pct": 89,
+    "walking_pct": 11
+   },
+   {
+    "pickers": 2,
+    "hours": 29.6,
+    "waiting_pct": 6,
+    "picking_pct": 84,
+    "walking_pct": 9
+   },
+   {
+    "pickers": 3,
+    "hours": 20.6,
+    "waiting_pct": 11,
+    "picking_pct": 81,
+    "walking_pct": 8
+   },
+   {
+    "pickers": 4,
+    "hours": 16.1,
+    "waiting_pct": 14,
+    "picking_pct": 79,
+    "walking_pct": 7
+   },
+   {
+    "pickers": 5,
+    "hours": 13.8,
+    "waiting_pct": 21,
+    "picking_pct": 73,
+    "walking_pct": 6
+   },
+   {
+    "pickers": 6,
+    "hours": 12.5,
+    "waiting_pct": 26,
+    "picking_pct": 68,
+    "walking_pct": 6
+   },
+   {
+    "pickers": 7,
+    "hours": 10.8,
+    "waiting_pct": 27,
+    "picking_pct": 68,
+    "walking_pct": 6
+   },
+   {
+    "pickers": 8,
+    "hours": 10.6,
+    "waiting_pct": 33,
+    "picking_pct": 62,
+    "walking_pct": 5
+   }
+  ],
+  "days": {
+   "2023-10-02": {
+    "walk": [
+     {
+      "pickers": 1,
+      "even_km": 23.25,
+      "vrp_km": 23.25,
+      "saved_pct": 0.0
+     },
+     {
+      "pickers": 2,
+      "even_km": 23.25,
+      "vrp_km": 19.82,
+      "saved_pct": 14.8
+     },
+     {
+      "pickers": 3,
+      "even_km": 23.25,
+      "vrp_km": 18.03,
+      "saved_pct": 22.5
+     },
+     {
+      "pickers": 4,
+      "even_km": 23.25,
+      "vrp_km": 16.75,
+      "saved_pct": 28.0
+     },
+     {
+      "pickers": 5,
+      "even_km": 23.25,
+      "vrp_km": 15.21,
+      "saved_pct": 34.6
+     },
+     {
+      "pickers": 6,
+      "even_km": 23.25,
+      "vrp_km": 14.77,
+      "saved_pct": 36.5
+     },
+     {
+      "pickers": 7,
+      "even_km": 23.25,
+      "vrp_km": 14.75,
+      "saved_pct": 36.6
+     },
+     {
+      "pickers": 8,
+      "even_km": 23.25,
+      "vrp_km": 14.36,
+      "saved_pct": 38.2
+     }
+    ],
+    "hours": [
+     {
+      "pickers": 1,
+      "hours": 56.4,
+      "waiting_pct": 0,
+      "picking_pct": 89,
+      "walking_pct": 11
+     },
+     {
+      "pickers": 2,
+      "hours": 29.6,
+      "waiting_pct": 6,
+      "picking_pct": 84,
+      "walking_pct": 9
+     },
+     {
+      "pickers": 3,
+      "hours": 20.6,
+      "waiting_pct": 11,
+      "picking_pct": 81,
+      "walking_pct": 8
+     },
+     {
+      "pickers": 4,
+      "hours": 16.1,
+      "waiting_pct": 14,
+      "picking_pct": 79,
+      "walking_pct": 7
+     },
+     {
+      "pickers": 5,
+      "hours": 13.8,
+      "waiting_pct": 21,
+      "picking_pct": 73,
+      "walking_pct": 6
+     },
+     {
+      "pickers": 6,
+      "hours": 12.5,
+      "waiting_pct": 26,
+      "picking_pct": 68,
+      "walking_pct": 6
+     },
+     {
+      "pickers": 7,
+      "hours": 10.8,
+      "waiting_pct": 27,
+      "picking_pct": 68,
+      "walking_pct": 6
+     },
+     {
+      "pickers": 8,
+      "hours": 10.6,
+      "waiting_pct": 33,
+      "picking_pct": 62,
+      "walking_pct": 5
+     }
+    ],
+    "hours_even_split": [
+     {
+      "pickers": 1,
+      "hours": 56.4,
+      "waiting_pct": 0,
+      "picking_pct": 89,
+      "walking_pct": 11
+     },
+     {
+      "pickers": 2,
+      "hours": 31.2,
+      "waiting_pct": 10,
+      "picking_pct": 80,
+      "walking_pct": 10
+     },
+     {
+      "pickers": 3,
+      "hours": 22.9,
+      "waiting_pct": 18,
+      "picking_pct": 73,
+      "walking_pct": 9
+     },
+     {
+      "pickers": 4,
+      "hours": 18.4,
+      "waiting_pct": 23,
+      "picking_pct": 68,
+      "walking_pct": 9
+     },
+     {
+      "pickers": 5,
+      "hours": 15.9,
+      "waiting_pct": 28,
+      "picking_pct": 64,
+      "walking_pct": 8
+     },
+     {
+      "pickers": 6,
+      "hours": 14.1,
+      "waiting_pct": 32,
+      "picking_pct": 60,
+      "walking_pct": 8
+     },
+     {
+      "pickers": 7,
+      "hours": 13.2,
+      "waiting_pct": 38,
+      "picking_pct": 55,
+      "walking_pct": 7
+     },
+     {
+      "pickers": 8,
+      "hours": 11.8,
+      "waiting_pct": 39,
+      "picking_pct": 54,
+      "walking_pct": 7
+     }
+    ],
+    "pairs": 4997,
+    "waves": 213
+   },
+   "2023-03-22": {
+    "walk": [
+     {
+      "pickers": 1,
+      "even_km": 22.75,
+      "vrp_km": 22.75,
+      "saved_pct": 0.0
+     },
+     {
+      "pickers": 2,
+      "even_km": 22.75,
+      "vrp_km": 19.76,
+      "saved_pct": 13.1
+     },
+     {
+      "pickers": 3,
+      "even_km": 22.75,
+      "vrp_km": 18.18,
+      "saved_pct": 20.1
+     },
+     {
+      "pickers": 4,
+      "even_km": 22.75,
+      "vrp_km": 17.06,
+      "saved_pct": 25.0
+     },
+     {
+      "pickers": 5,
+      "even_km": 22.75,
+      "vrp_km": 15.85,
+      "saved_pct": 30.3
+     },
+     {
+      "pickers": 6,
+      "even_km": 22.75,
+      "vrp_km": 15.68,
+      "saved_pct": 31.1
+     },
+     {
+      "pickers": 7,
+      "even_km": 22.75,
+      "vrp_km": 15.21,
+      "saved_pct": 33.1
+     },
+     {
+      "pickers": 8,
+      "even_km": 22.75,
+      "vrp_km": 15.1,
+      "saved_pct": 33.6
+     }
+    ],
+    "hours": [
+     {
+      "pickers": 1,
+      "hours": 62.4,
+      "waiting_pct": 0,
+      "picking_pct": 90,
+      "walking_pct": 10
+     },
+     {
+      "pickers": 2,
+      "hours": 38.4,
+      "waiting_pct": 20,
+      "picking_pct": 73,
+      "walking_pct": 7
+     },
+     {
+      "pickers": 3,
+      "hours": 30.5,
+      "waiting_pct": 33,
+      "picking_pct": 61,
+      "walking_pct": 6
+     },
+     {
+      "pickers": 4,
+      "hours": 26.4,
+      "waiting_pct": 42,
+      "picking_pct": 53,
+      "walking_pct": 4
+     },
+     {
+      "pickers": 5,
+      "hours": 24.1,
+      "waiting_pct": 50,
+      "picking_pct": 47,
+      "walking_pct": 4
+     },
+     {
+      "pickers": 6,
+      "hours": 21.8,
+      "waiting_pct": 53,
+      "picking_pct": 43,
+      "walking_pct": 3
+     },
+     {
+      "pickers": 7,
+      "hours": 20.4,
+      "waiting_pct": 57,
+      "picking_pct": 40,
+      "walking_pct": 3
+     },
+     {
+      "pickers": 8,
+      "hours": 19.3,
+      "waiting_pct": 61,
+      "picking_pct": 36,
+      "walking_pct": 3
+     }
+    ],
+    "hours_even_split": [
+     {
+      "pickers": 1,
+      "hours": 62.4,
+      "waiting_pct": 0,
+      "picking_pct": 90,
+      "walking_pct": 10
+     },
+     {
+      "pickers": 2,
+      "hours": 39.6,
+      "waiting_pct": 21,
+      "picking_pct": 71,
+      "walking_pct": 8
+     },
+     {
+      "pickers": 3,
+      "hours": 32.6,
+      "waiting_pct": 36,
+      "picking_pct": 58,
+      "walking_pct": 6
+     },
+     {
+      "pickers": 4,
+      "hours": 28.3,
+      "waiting_pct": 45,
+      "picking_pct": 50,
+      "walking_pct": 6
+     },
+     {
+      "pickers": 5,
+      "hours": 26.3,
+      "waiting_pct": 52,
+      "picking_pct": 43,
+      "walking_pct": 5
+     },
+     {
+      "pickers": 6,
+      "hours": 24.0,
+      "waiting_pct": 56,
+      "picking_pct": 39,
+      "walking_pct": 4
+     },
+     {
+      "pickers": 7,
+      "hours": 22.8,
+      "waiting_pct": 61,
+      "picking_pct": 35,
+      "walking_pct": 4
+     },
+     {
+      "pickers": 8,
+      "hours": 21.4,
+      "waiting_pct": 63,
+      "picking_pct": 33,
+      "walking_pct": 4
+     }
+    ],
+    "pairs": 5604,
+    "waves": 249
+   }
+  },
+  "assumptions": [
+   "pick rate 100 pairs per hour at the shelf (no source yet)",
+   "walking 1 m/s",
+   "trolley holds 30 pairs",
+   "one picker per aisle section, others wait",
+   "waves released in wave-number order (the data has no pick times)"
+  ]
+ },
+ "bottleneck": {
+  "kind": "what-if",
+  "source": "#36 congestion export + #39 step 4c (twinfloor_routes.slotting spread), translator chain run of 12 Dec 2026 (#46)",
+  "day": "2023-03-22",
+  "section": "P10/1",
+  "section_means": "aisle P10, the half on the dock side",
+  "share_of_pairs_pct": {
+   "value": 26.1,
+   "kind": "measured"
+  },
+  "share_of_waiting_pct_4_pickers": {
+   "value": 75.9,
+   "kind": "what-if"
+  },
+  "one_model": "most pairs picked there are one shoe model (05W6TK), see #39 step 4c",
+  "fix": {
+   "what": "Deal the sizes of P10/1's 37 fast movers over aisles P09, P10 and P11",
+   "products_moved": 48,
+   "hours_4_pickers_before": 28.3,
+   "hours_4_pickers_after": 22.8,
+   "waiting_minutes_before": 3036,
+   "waiting_minutes_after": 1714,
+   "waiting_change_pct": -43.5,
+   "hours_change_pct": -19.4,
+   "kind": "what-if"
+  },
+  "not_a_standing_hot_spot": {
+   "kind": "measured",
+   "share_by_month_pct": {
+    "2023-01": 5.4,
+    "2023-02": 6.4,
+    "2023-03": 8.3,
+    "2023-04": 5.5,
+    "2023-05": 4.6,
+    "2023-06": 2.5,
+    "2023-07": 4.8,
+    "2023-08": 11.4,
+    "2023-09": 11.2,
+    "2023-10": 5.1
+   },
+   "note": "P10/1 is the busiest section only in Aug and Sep; on other days the hot spot moves."
+  }
+ },
+ "slotting": {
+  "kind": "what-if",
+  "source": "#39 slotting (twinfloor_routes.slotting propose / measure / capped), translator chain run of 12 Dec 2026 (#46)",
+  "what": "New bins built on Jan to Jun picks only, then tested on the Jul to Oct waves it never saw (3,317 waves, optimized routes both times). Fast movers near the dock, sizes together, products picked together side by side, no aisle section above the limit.",
+  "dock_to_bin_m_today": 32.6,
+  "dock_to_bin_m_proposed": 26.2,
+  "saved_pct": 20,
+  "products_to_move": 2213,
+  "products_total": 2215,
+  "note": "Average dock-to-bin distance per pick line on the held-out months Jul to Oct 2023.",
+  "chosen": {
+   "layout": "full_reslot_max_6pct_per_section",
+   "limit": "no aisle section above 6% of the pairs",
+   "walk_km_today": 351.1,
+   "walk_km_after": 329.3,
+   "walk_change_pct": -6.2,
+   "walk_kind": "measured on held-out months",
+   "hours_4_pickers_today": {
+    "2023-10-02": 18.4,
+    "2023-03-22": 28.3
+   },
+   "hours_4_pickers_after": {
+    "2023-10-02": 17.0,
+    "2023-03-22": 25.9
+   },
+   "hours_change_pct": {
+    "2023-10-02": -7.6,
+    "2023-03-22": -8.5
+   },
+   "hours_kind": "what-if (100 pairs per hour, 4 pickers, one per aisle section)",
+   "products_moved": 2212
+  },
+  "layouts": [
+   {
+    "layout": "today",
+    "walk_km_jul_oct": 351.1,
+    "walk_change_pct": 0.0,
+    "hours_4_pickers": {
+     "2023-10-02": 18.4,
+     "2023-03-22": 28.3
+    },
+    "products_moved": 0
+   },
+   {
+    "layout": "full_reslot",
+    "walk_km_jul_oct": 283.5,
+    "walk_change_pct": -19.2,
+    "hours_4_pickers": {
+     "2023-10-02": 20.7,
+     "2023-03-22": 29.2
+    },
+    "products_moved": 2213
+   },
+   {
+    "layout": "full_reslot_max_4pct_per_section",
+    "walk_km_jul_oct": 339.9,
+    "walk_change_pct": -3.2,
+    "hours_4_pickers": {
+     "2023-10-02": 17.0,
+     "2023-03-22": 25.7
+    },
+    "products_moved": 2212
+   },
+   {
+    "layout": "full_reslot_max_6pct_per_section",
+    "walk_km_jul_oct": 329.3,
+    "walk_change_pct": -6.2,
+    "hours_4_pickers": {
+     "2023-10-02": 17.0,
+     "2023-03-22": 25.9
+    },
+    "products_moved": 2212
+   },
+   {
+    "layout": "full_reslot_max_8pct_per_section",
+    "walk_km_jul_oct": 319.1,
+    "walk_change_pct": -9.1,
+    "hours_4_pickers": {
+     "2023-10-02": 18.1,
+     "2023-03-22": 25.3
+    },
+    "products_moved": 2211
+   },
+   {
+    "layout": "full_reslot_max_10pct_per_section",
+    "walk_km_jul_oct": 311.9,
+    "walk_change_pct": -11.2,
+    "hours_4_pickers": {
+     "2023-10-02": 18.5,
+     "2023-03-22": 24.5
+    },
+    "products_moved": 2213
+   }
+  ],
+  "routing_and_slotting_together": {
+   "today_file_order_km": 388.8,
+   "full_reslot_optimized_km": 283.5,
+   "saved_km": 105.3,
+   "saved_pct": 27.1
+  },
+  "not_checked": [
+   "whether each product fits its new bin",
+   "refill frequency",
+   "the work of moving the products"
+  ]
+ },
+ "chain": {
+  "kind": "measured",
+  "source": "#35 middleware translator (load_files.py) into the ingest API with schema #44, #46",
+  "what": "The four customer files (German headers, mixed formats) mapped by the translator, confirmed by a person, loaded into the ingest API. The optimizers above read that API.",
+  "files": {
+   "Customer_Order.csv": 122370,
+   "Picking_Wave.csv": 215192,
+   "Product.csv": 208,
+   "Storage_Location.csv": 2292
+  },
+  "loaded": {
+   "sites": 1,
+   "aisles": 20,
+   "locations": 2292,
+   "docks": 1,
+   "items": 2515,
+   "stock": 16244,
+   "orders": 32634,
+   "order_lines": 116129,
+   "tasks": 215192
+  },
+  "refused_by_api": {
+   "order_lines": {
+    "qty: Input should be greater than 0": 10
+   }
+  },
+  "derived": {
+   "aisles": {
+    "rows_along": "x",
+    "rack_rows": 32,
+    "pick_aisles": 17,
+    "cross_aisles": [
+     "X-LC",
+     "X-CC",
+     "X-RC"
+    ],
+    "usual_aisle_width_m": 1.473,
+    "end_clearance_m": 0.5,
+    "min_cross_gap_m": 1.0
+   },
+   "dock": {
+    "dock": "RC-01",
+    "picks_there": 22979,
+    "floor_spots_used": {
+     "RC-01": 22979,
+     "RC-04": 361,
+     "RC-05": 100,
+     "RC-03": 19
+    }
+   },
+   "picked_from_bins": {
+    "records": 16244,
+    "qty": "unknown (not in the data)"
+   },
+   "items": {
+    "items": 2515,
+    "articles_in_file": 208,
+    "articles_used": 206,
+    "articles_used_but_not_in_file": [],
+    "count_not_in_file": 0
+   }
+  },
+  "fixes": [
+   {
+    "file": "Customer_Order.csv",
+    "fix": "order_lines: rows with the same id summed (qty), Welle of every row kept in source_ids.waves",
+    "decided_by": "Khamis",
+    "lines_merged": 2873,
+    "check_against_picks": {
+     "merged_lines": 2873,
+     "match": 2813,
+     "no_match": 60,
+     "match_pct": 97.9,
+     "by_kind": {
+      "matches the picks in every wave": 2614,
+      "matches the wave total (other orders share the wave)": 199,
+      "picked quantity differs": 19,
+      "no pick of this item in one of its waves": 41
+     },
+     "examples": {
+      "matches the picks in every wave": [
+       {
+        "order_line": "124437|1",
+        "waves": {
+         "43175 05W6TK-9.5": {
+          "ordered": 7.0,
+          "picked": 7.0
+         },
+         "43174 05W6TK-9.5": {
+          "ordered": 5.0,
+          "picked": 5.0
+         }
+        }
+       },
+       {
+        "order_line": "124436|4",
+        "waves": {
+         "43174 JUUL5B-9": {
+          "ordered": 1.0,
+          "picked": 1.0
+         },
+         "43173 JUUL5B-9": {
+          "ordered": 2.0,
+          "picked": 2.0
+         }
+        }
+       },
+       {
+        "order_line": "124434|3",
+        "waves": {
+         "43172 YXGRMP-11": {
+          "ordered": 1.0,
+          "picked": 1.0
+         },
+         "43171 YXGRMP-11": {
+          "ordered": 5.0,
+          "picked": 5.0
+         }
+        }
+       }
+      ],
+      "matches the wave total (other orders share the wave)": [
+       {
+        "order_line": "124359|3",
+        "waves": {
+         "43145 8N10W9-10": {
+          "ordered": 1.0,
+          "picked": 2.0
+         },
+         "43144 8N10W9-10": {
+          "ordered": 1.0,
+          "picked": 1.0
+         }
+        }
+       },
+       {
+        "order_line": "123915|2",
+        "waves": {
+         "43005 32ZKOX-9.5": {
+          "ordered": 4.0,
+          "picked": 4.0
+         },
+         "43004 32ZKOX-9.5": {
+          "ordered": 2.0,
+          "picked": 8.0
+         }
+        }
+       },
+       {
+        "order_line": "123127|3",
+        "waves": {
+         "42781 SMMRK3-9.5": {
+          "ordered": 2.0,
+          "picked": 2.0
+         },
+         "42780 SMMRK3-9.5": {
+          "ordered": 1.0,
+          "picked": 2.0
+         }
+        }
+       }
+      ],
+      "picked quantity differs": [
+       {
+        "order_line": "120130|10",
+        "waves": {
+         "42011 9FWH2G-9": {
+          "ordered": 5.0,
+          "picked": 1.0
+         },
+         "42010 9FWH2G-9": {
+          "ordered": 25.0,
+          "picked": 25.0
+         },
+         "42009 9FWH2G-9": {
+          "ordered": 25.0,
+          "picked": 25.0
+         },
+         "42008 9FWH2G-9": {
+          "ordered": 25.0,
+          "picked": 22.0
+         },
+         "42007 9FWH2G-9": {
+          "ordered": 25.0,
+          "picked": 25.0
+         },
+         "42006 9FWH2G-9": {
+          "ordered": 25.0,
+          "picked": 25.0
+         },
+         "42005 9FWH2G-9": {
+          "ordered": 25.0,
+          "picked": 25.0
+         },
+         "42004 9FWH2G-9": {
+          "ordered": 10.0,
+          "picked": 10.0
+         }
+        }
+       },
+       {
+        "order_line": "119646|19",
+        "waves": {
+         "41820 PY5UPB-290": {
+          "ordered": 20.0,
+          "picked": 11.0
+         },
+         "41819 PY5UPB-290": {
+          "ordered": 25.0,
+          "picked": 25.0
+         },
+         "41818 PY5UPB-290": {
+          "ordered": 25.0,
+          "picked": 25.0
+         },
+         "41817 PY5UPB-290": {
+          "ordered": 25.0,
+          "picked": 25.0
+         },
+         "41816 PY5UPB-290": {
+          "ordered": 25.0,
+          "picked": 25.0
+         }
+        }
+       },
+       {
+        "order_line": "119646|4",
+        "waves": {
+         "41772 PY5UPB-245": {
+          "ordered": 20.0,
+          "picked": 18.0
+         },
+         "41771 PY5UPB-245": {
+          "ordered": 25.0,
+          "picked": 25.0
+         },
+         "41770 PY5UPB-245": {
+          "ordered": 25.0,
+          "picked": 25.0
+         },
+         "41769 PY5UPB-245": {
+          "ordered": 25.0,
+          "picked": 25.0
+         },
+         "41768 PY5UPB-245": {
+          "ordered": 25.0,
+          "picked": 25.0
+         }
+        }
+       }
+      ],
+      "no pick of this item in one of its waves": [
+       {
+        "order_line": "113938|2",
+        "waves": {
+         "40481 DF3KQM-9": {
+          "ordered": 1.0,
+          "picked": 0
+         },
+         "40480 DF3KQM-9": {
+          "ordered": 1.0,
+          "picked": 0
+         }
+        }
+       },
+       {
+        "order_line": "110854|34",
+        "waves": {
+         "39498 NM6C73-12": {
+          "ordered": 3.0,
+          "picked": 0
+         },
+         "39497 NM6C73-12": {
+          "ordered": 1.0,
+          "picked": 0
+         }
+        }
+       },
+       {
+        "order_line": "110394|2",
+        "waves": {
+         "39375 I1KDJ0-12": {
+          "ordered": 11.0,
+          "picked": 0
+         },
+         "39374 I1KDJ0-12": {
+          "ordered": 24.0,
+          "picked": 0
+         },
+         "39373 I1KDJ0-12": {
+          "ordered": 11.0,
+          "picked": 0
+         }
+        }
+       }
+      ]
+     }
+    }
+   }
+  ],
+  "picks_at_codes_not_in_bin_list": {
+   "tasks": 23609,
+   "bins": 22,
+   "examples": [
+    "RC-01",
+    "RC-04",
+    "RC-05",
+    "C-102",
+    "C-026"
+   ]
+  },
+  "data_health": {
+   "ready_for_pick_routes": true,
+   "broken_references": {},
+   "counts": {
+    "sites": 1,
+    "aisles": 20,
+    "locations": 2292,
+    "docks": 1,
+    "items": 2515,
+    "stock": 16244,
+    "orders": 32634,
+    "order_lines": 116129,
+    "tasks": 215192
+   }
+  }
+ },
+ "assumptions": [
+  "Coordinates read as inches (x 0.0254); the dataset does not say, not yet checked against the drawing.",
+  "Shelf levels 0.40 m apart (only used for the 3D view).",
+  "Aisles and the dock are worked out from the bin positions; no customer file has them.",
+  "The data has no pick timestamps: multi-picker and slotting hours are what-if scenarios, not history.",
+  "Pick rate 100 pairs per hour at the shelf (no source yet); walking 1 m/s.",
+  "One picker per aisle section in the simulation; the others wait."
+ ],
+ "check_against_published": {
+  "note": "Same code, two inputs: the raw export read directly (published in #32, #36, #39) and the translator's data read from the API (#46). Differences come from the aisles worked out from the bins (up to 5 cm off the navigation points), the order lines the translator fixed or left out, and the time-limited VRP search (a few tenths of a percent between runs).",
+  "rows": [
+   {
+    "what": "routing: waves routed",
+    "published": 9102,
+    "translator_chain": 9102
+   },
+   {
+    "what": "routing: saved vs WMS order (%)",
+    "published": 10.1,
+    "translator_chain": 10.1
+   },
+   {
+    "what": "routing: walk in WMS order (km)",
+    "published": 1056.2,
+    "translator_chain": 1054.8
+   },
+   {
+    "what": "multi-picker 2023-10-02, 4 pickers: VRP saves (%)",
+    "published": 28.2,
+    "translator_chain": 28.0
+   },
+   {
+    "what": "multi-picker 2023-10-02, 8 pickers: VRP saves (%)",
+    "published": 37.3,
+    "translator_chain": 38.2
+   },
+   {
+    "what": "multi-picker 2023-10-02, 4 pickers: hours",
+    "published": 16.3,
+    "translator_chain": 16.1
+   },
+   {
+    "what": "multi-picker 2023-03-22, 4 pickers: VRP saves (%)",
+    "published": 25.3,
+    "translator_chain": 25.0
+   },
+   {
+    "what": "multi-picker 2023-03-22, 8 pickers: VRP saves (%)",
+    "published": 34.0,
+    "translator_chain": 33.6
+   },
+   {
+    "what": "multi-picker 2023-03-22, 4 pickers: hours",
+    "published": 26.2,
+    "translator_chain": 26.4
+   },
+   {
+    "what": "slotting 6% limit: walking change Jul-Oct (%)",
+    "published": -6.0,
+    "translator_chain": -6.2
+   }
+  ]
+ }
+}

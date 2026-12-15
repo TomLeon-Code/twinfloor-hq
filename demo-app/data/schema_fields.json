@@ -1,0 +1,89 @@
+{
+ "sites": [
+  "id",
+  "source_ids",
+  "name",
+  "footprint",
+  "clear_height_m"
+ ],
+ "aisles": [
+  "id",
+  "source_ids",
+  "site_id",
+  "zone_id",
+  "start",
+  "end",
+  "width_m",
+  "direction"
+ ],
+ "locations": [
+  "id",
+  "source_ids",
+  "site_id",
+  "address",
+  "aisle_id",
+  "rack_id",
+  "x",
+  "y",
+  "z",
+  "length_m",
+  "width_m",
+  "height_m",
+  "max_weight_kg",
+  "function",
+  "access_side",
+  "pick_sequence",
+  "status"
+ ],
+ "docks": [
+  "id",
+  "source_ids",
+  "site_id",
+  "type",
+  "position",
+  "door_count"
+ ],
+ "items": [
+  "id",
+  "source_ids",
+  "description",
+  "barcodes",
+  "group",
+  "length_m",
+  "width_m",
+  "height_m",
+  "weight_kg"
+ ],
+ "stock": [
+  "id",
+  "source_ids",
+  "item_id",
+  "location_id",
+  "qty",
+  "uom",
+  "lot",
+  "expiry",
+  "status",
+  "snapshot_at"
+ ],
+ "orders": [
+  "id",
+  "source_ids",
+  "direction",
+  "created_at",
+  "released_at",
+  "due_at",
+  "shipped_at",
+  "priority",
+  "carrier"
+ ],
+ "order_lines": [
+  "id",
+  "source_ids",
+  "order_id",
+  "line_no",
+  "item_id",
+  "qty",
+  "uom"
+ ]
+}

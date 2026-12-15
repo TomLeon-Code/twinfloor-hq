@@ -1,0 +1,251 @@
+{
+ "file": "footwear_de/Picking_Wave.csv",
+ "sheet": null,
+ "rows": 215192,
+ "columns": [
+  "Welle",
+  "Artikel",
+  "Größe (US)",
+  "Pickmenge",
+  "Lagerplatz"
+ ],
+ "schema_source": "http://127.0.0.1:8300/v1/schema",
+ "call": {
+  "model_requested": "claude-fable-5-2",
+  "model_served": "claude-fable-5-2",
+  "fallback_ran": false,
+  "effort": "high",
+  "created_at": "2026-12-12T15:15:32+00:00",
+  "input_tokens": 677,
+  "cache_write_tokens": 0,
+  "cache_read_tokens": 4484,
+  "output_tokens": 2761,
+  "cost_usd_estimate": 0.1168
+ },
+ "mapping": {
+  "summary": "Pick lines from picking waves (apparently footwear): each line gives the wave, the article, the US size, the pick quantity and the bin picked from.",
+  "row_meaning": "One pick line: one unit of an article in a given size, picked from one bin within one picking wave.",
+  "columns": [
+   {
+    "column": "Welle",
+    "targets": [
+     {
+      "entity": "orders",
+      "field": "id"
+     },
+     {
+      "entity": "order_lines",
+      "field": "order_id"
+     }
+    ],
+    "converter": "code",
+    "unit": null,
+    "decimal": null,
+    "date_order": null,
+    "oz": null,
+    "confidence": 0.55,
+    "reason": "The wave number is the only grouping key in the file (about 22 lines per wave), so it is used as the order number, although a wave may bundle several customer orders."
+   },
+   {
+    "column": "Artikel",
+    "targets": [
+     {
+      "entity": "order_lines",
+      "field": "item_id"
+     }
+    ],
+    "converter": "code",
+    "unit": null,
+    "decimal": null,
+    "date_order": null,
+    "oz": null,
+    "confidence": 0.7,
+    "reason": "This is the article code of the picked item, but with only 198 articles and a separate size column the real stock-keeping unit is probably article plus size."
+   },
+   {
+    "column": "Größe (US)",
+    "targets": [],
+    "converter": "none",
+    "unit": null,
+    "decimal": null,
+    "date_order": null,
+    "oz": null,
+    "confidence": 0.85,
+    "reason": "This is the US shoe size of the article (a variant attribute, not a physical dimension); the schema has no field for it, so it is not imported."
+   },
+   {
+    "column": "Pickmenge",
+    "targets": [
+     {
+      "entity": "order_lines",
+      "field": "qty"
+     }
+    ],
+    "converter": "number",
+    "unit": null,
+    "decimal": null,
+    "date_order": null,
+    "oz": null,
+    "confidence": 0.9,
+    "reason": "This is the quantity picked on the line; it is 1 in every row."
+   },
+   {
+    "column": "Lagerplatz",
+    "targets": [
+     {
+      "entity": "locations",
+      "field": "address"
+     }
+    ],
+    "converter": "code",
+    "unit": null,
+    "decimal": null,
+    "date_order": null,
+    "oz": null,
+    "confidence": 0.75,
+    "reason": "This is the bin label the pick was taken from (e.g. H-10-22, RC-01), padded with trailing spaces that will be trimmed; the schema has no pick-location field on order lines, so it can only feed the list of locations."
+   }
+  ],
+  "bin_code_pattern": {
+   "column": "Lagerplatz",
+   "regex": "^(?P<aisle>[A-Z]+)-(?P<section>\\d+)(?:-(?P<position>\\d+))?\\s*$",
+   "explanation": "Codes look like a letter prefix, a two-digit number and an optional second two-digit number (H-10-22, RC-01). The letter prefix is read as the aisle or area, the first number as the section and the second as the position. This is a guess: H could be a hall with 10 as the aisle, and the last two digits could be level plus position.",
+   "confidence": 0.4
+  },
+  "missing": [
+   "order_lines.line_no (required): the file has no line number",
+   "sites.name and locations.site_id (required): the file does not say which site the bins belong to",
+   "items.description (required): there are no article descriptions, so an item master cannot be built from this file",
+   "Order dates (created, released, due, shipped): there is no date or time column",
+   "Unit of measure for the pick quantity",
+   "A single item identifier that includes the size"
+  ],
+  "questions": [
+   "Is a wave (Welle) one customer order, or does it bundle several orders? If it bundles several, can you export the order number per pick line?",
+   "Is the stock-keeping unit identified by Artikel alone, or by Artikel plus Größe (US)? Should the two be combined into one item ID?",
+   "How are bin codes like H-10-22 built: is H a hall or an aisle, and what do the two numbers stand for (aisle, section, level, position)?",
+   "What is RC-01 (and similar two-part codes): a special area such as returns or receiving rather than a rack bin?",
+   "What period does this export cover, and is there a date or timestamp per wave or pick that can be added?",
+   "Which site or warehouse do these picks belong to?",
+   "Is the pick quantity always in single pairs or pieces?"
+  ]
+ },
+ "checks": {
+  "columns": [
+   {
+    "column": "Welle",
+    "targets": [
+     "orders.id",
+     "order_lines.order_id"
+    ],
+    "converter": "code",
+    "ai_confidence": 0.55,
+    "confidence": 0.55,
+    "needs_human": true,
+    "trial": {
+     "tried": 21520,
+     "ok": 21520,
+     "empty": 0,
+     "failed": 0,
+     "ambiguous": 0,
+     "failed_examples": [],
+     "sampled": true,
+     "error": null
+    },
+    "problems": []
+   },
+   {
+    "column": "Artikel",
+    "targets": [
+     "order_lines.item_id"
+    ],
+    "converter": "code",
+    "ai_confidence": 0.7,
+    "confidence": 0.7,
+    "needs_human": true,
+    "trial": {
+     "tried": 21520,
+     "ok": 21520,
+     "empty": 0,
+     "failed": 0,
+     "ambiguous": 0,
+     "failed_examples": [],
+     "sampled": true,
+     "error": null
+    },
+    "problems": []
+   },
+   {
+    "column": "Größe (US)",
+    "targets": [],
+    "converter": "none",
+    "ai_confidence": 0.85,
+    "confidence": 0.85,
+    "needs_human": false,
+    "trial": null,
+    "problems": []
+   },
+   {
+    "column": "Pickmenge",
+    "targets": [
+     "order_lines.qty"
+    ],
+    "converter": "number",
+    "ai_confidence": 0.9,
+    "confidence": 0.9,
+    "needs_human": false,
+    "trial": {
+     "tried": 21520,
+     "ok": 21520,
+     "empty": 0,
+     "failed": 0,
+     "ambiguous": 0,
+     "failed_examples": [],
+     "sampled": true,
+     "error": null
+    },
+    "problems": []
+   },
+   {
+    "column": "Lagerplatz",
+    "targets": [
+     "locations.address"
+    ],
+    "converter": "code",
+    "ai_confidence": 0.75,
+    "confidence": 0.75,
+    "needs_human": true,
+    "trial": {
+     "tried": 21520,
+     "ok": 21520,
+     "empty": 0,
+     "failed": 0,
+     "ambiguous": 0,
+     "failed_examples": [],
+     "sampled": true,
+     "error": null
+    },
+    "problems": []
+   }
+  ],
+  "problems": [],
+  "bin_code_pattern": {
+   "column": "Lagerplatz",
+   "regex": "^(?P<aisle>[A-Z]+)-(?P<section>\\d+)(?:-(?P<position>\\d+))?\\s*$",
+   "explanation": "Codes look like a letter prefix, a two-digit number and an optional second two-digit number (H-10-22, RC-01). The letter prefix is read as the aisle or area, the first number as the section and the second as the position. This is a guess: H could be a hall with 10 as the aisle, and the last two digits could be level plus position.",
+   "ai_confidence": 0.4,
+   "problems": [],
+   "matched": 215177,
+   "tried": 215192,
+   "unmatched_examples": [
+    "ZN-COR"
+   ],
+   "confidence": 0.4,
+   "needs_human": true
+  },
+  "required_unmapped": [
+   "locations.site_id",
+   "order_lines.line_no"
+  ]
+ }
+}

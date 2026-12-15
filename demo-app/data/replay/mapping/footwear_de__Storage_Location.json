@@ -1,0 +1,235 @@
+{
+ "file": "footwear_de/Storage_Location.csv",
+ "sheet": null,
+ "rows": 2292,
+ "columns": [
+  "Lagerplatz",
+  "Position",
+  "X",
+  "Y",
+  "Ebene"
+ ],
+ "schema_source": "http://127.0.0.1:8300/v1/schema",
+ "call": {
+  "model_requested": "claude-fable-5-2",
+  "model_served": "claude-fable-5-2",
+  "fallback_ran": false,
+  "effort": "high",
+  "created_at": "2026-12-12T15:16:04+00:00",
+  "input_tokens": 651,
+  "cache_write_tokens": 0,
+  "cache_read_tokens": 4484,
+  "output_tokens": 2153,
+  "cost_usd_estimate": 0.0922
+ },
+ "mapping": {
+  "summary": "A list of 2,292 storage bins (Lagerplätze) of one warehouse, each with X/Y coordinates and a level number.",
+  "row_meaning": "One storage bin with its label, its floor position (X, Y) and its rack level.",
+  "columns": [
+   {
+    "column": "Lagerplatz",
+    "targets": [
+     {
+      "entity": "locations",
+      "field": "address"
+     }
+    ],
+    "converter": "code",
+    "unit": null,
+    "decimal": null,
+    "date_order": null,
+    "oz": null,
+    "confidence": 0.96,
+    "reason": "Lagerplatz is the bin label (e.g. A-14-11) and is unique in every row, so it is the location address."
+   },
+   {
+    "column": "Position",
+    "targets": [],
+    "converter": "none",
+    "unit": null,
+    "decimal": null,
+    "date_order": null,
+    "oz": null,
+    "confidence": 0.7,
+    "reason": "Position appears to be X, Y and Ebene combined in one cell (e.g. '102, 810, 3'), which repeats the three separate columns, so it is not imported a second time."
+   },
+   {
+    "column": "X",
+    "targets": [
+     {
+      "entity": "locations",
+      "field": "x"
+     }
+    ],
+    "converter": "number",
+    "unit": null,
+    "decimal": null,
+    "date_order": null,
+    "oz": null,
+    "confidence": 0.6,
+    "reason": "X is the bin's X coordinate, but values such as 352 or 650 are not plausible as metres and the unit (cm, dm, grid or drawing units) is not stated, so the numbers are imported unchanged for now."
+   },
+   {
+    "column": "Y",
+    "targets": [
+     {
+      "entity": "locations",
+      "field": "y"
+     }
+    ],
+    "converter": "number",
+    "unit": null,
+    "decimal": null,
+    "date_order": null,
+    "oz": null,
+    "confidence": 0.6,
+    "reason": "Y is the bin's Y coordinate, but values such as 688 or 990 are not plausible as metres and the unit is not stated, so the numbers are imported unchanged for now."
+   },
+   {
+    "column": "Ebene",
+    "targets": [],
+    "converter": "number",
+    "unit": null,
+    "decimal": null,
+    "date_order": null,
+    "oz": null,
+    "confidence": 0.55,
+    "reason": "Ebene is the rack level number (1 to 4), not a height in metres; the schema has no level field, so it is not imported as the z coordinate."
+   }
+  ],
+  "bin_code_pattern": {
+   "column": "Lagerplatz",
+   "regex": "^(?P<aisle>[A-Z]+)-(?P<section>\\d+)-(?P<level>\\d)(?P<position>\\d)$",
+   "explanation": "Letter(s) = aisle, middle number = rack section, and the last two digits are probably level (first digit, 1 to 4, matching the four Ebene values) and position within the level (second digit, 0 to 3). The split of the last two digits is a guess from examples like A-14-11, A-14-23, A-14-30 and A-14-40.",
+   "confidence": 0.5
+  },
+  "missing": [
+   "Site: locations need a site_id and the site needs a name; the file does not say which warehouse these bins belong to.",
+   "Unit and origin of the X/Y coordinates.",
+   "Height of each level in metres (only level numbers 1 to 4 are given).",
+   "Bin dimensions (length, width, height) and maximum weight.",
+   "Bin function (pick face, reserve, staging) and status (active or blocked).",
+   "Aisle geometry (start, end, width) and rack assignment."
+  ],
+  "questions": [
+   "Which site or warehouse do these bins belong to, and what is it called?",
+   "What unit are X and Y in (cm, dm, grid cells, drawing pixels), and where is the origin (0, 0)?",
+   "In a label like A-14-23, is the first of the last two digits the level and the second the position within the level? What does a trailing 0 mean (e.g. A-14-30, A-14-40): a full-width bin?",
+   "Does Ebene 1 to 4 correspond to known heights in metres, so that a z coordinate can be derived?",
+   "Two bins share the same Position value (2,291 distinct values in 2,292 rows): is that a data error or two bins at the same place?",
+   "Is the Position column always identical to X, Y, Ebene, so that it can safely be ignored?"
+  ]
+ },
+ "checks": {
+  "columns": [
+   {
+    "column": "Lagerplatz",
+    "targets": [
+     "locations.address"
+    ],
+    "converter": "code",
+    "ai_confidence": 0.96,
+    "confidence": 0.96,
+    "needs_human": false,
+    "trial": {
+     "tried": 2292,
+     "ok": 2292,
+     "empty": 0,
+     "failed": 0,
+     "ambiguous": 0,
+     "failed_examples": [],
+     "sampled": false,
+     "error": null
+    },
+    "problems": []
+   },
+   {
+    "column": "Position",
+    "targets": [],
+    "converter": "none",
+    "ai_confidence": 0.7,
+    "confidence": 0.7,
+    "needs_human": true,
+    "trial": null,
+    "problems": []
+   },
+   {
+    "column": "X",
+    "targets": [
+     "locations.x"
+    ],
+    "converter": "number",
+    "ai_confidence": 0.6,
+    "confidence": 0.6,
+    "needs_human": true,
+    "trial": {
+     "tried": 2292,
+     "ok": 2292,
+     "empty": 0,
+     "failed": 0,
+     "ambiguous": 0,
+     "failed_examples": [],
+     "sampled": false,
+     "error": null
+    },
+    "problems": []
+   },
+   {
+    "column": "Y",
+    "targets": [
+     "locations.y"
+    ],
+    "converter": "number",
+    "ai_confidence": 0.6,
+    "confidence": 0.6,
+    "needs_human": true,
+    "trial": {
+     "tried": 2292,
+     "ok": 2292,
+     "empty": 0,
+     "failed": 0,
+     "ambiguous": 0,
+     "failed_examples": [],
+     "sampled": false,
+     "error": null
+    },
+    "problems": []
+   },
+   {
+    "column": "Ebene",
+    "targets": [],
+    "converter": "number",
+    "ai_confidence": 0.55,
+    "confidence": 0.55,
+    "needs_human": true,
+    "trial": {
+     "tried": 2292,
+     "ok": 2292,
+     "empty": 0,
+     "failed": 0,
+     "ambiguous": 0,
+     "failed_examples": [],
+     "sampled": false,
+     "error": null
+    },
+    "problems": []
+   }
+  ],
+  "problems": [],
+  "bin_code_pattern": {
+   "column": "Lagerplatz",
+   "regex": "^(?P<aisle>[A-Z]+)-(?P<section>\\d+)-(?P<level>\\d)(?P<position>\\d)$",
+   "explanation": "Letter(s) = aisle, middle number = rack section, and the last two digits are probably level (first digit, 1 to 4, matching the four Ebene values) and position within the level (second digit, 0 to 3). The split of the last two digits is a guess from examples like A-14-11, A-14-23, A-14-30 and A-14-40.",
+   "ai_confidence": 0.5,
+   "problems": [],
+   "matched": 2292,
+   "tried": 2292,
+   "unmatched_examples": [],
+   "confidence": 0.5,
+   "needs_human": true
+  },
+  "required_unmapped": [
+   "locations.site_id"
+  ]
+ }
+}
